@@ -784,7 +784,7 @@ h: "Think about a famous nature riddle."
 q: "A father is 40 and his son is 10. After how many years will the father be twice as old?",
 e: "👨‍👦",
 o: ["10", "15", "20", "25"],
-a: 1,
+a: 2,
 h: "Solve 40 + x = 2(10 + x)."
 },
 
