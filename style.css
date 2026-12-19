@@ -1136,3 +1136,145 @@ button:focus-visible {
 }
 
 
+/* =================================
+   BRAIN QUEST - MOBILE RESPONSIVE
+================================= */
+
+/* Prevent horizontal scrolling */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+body {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Main game container */
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 20px;
+}
+
+/* Mobile devices */
+@media screen and (max-width: 600px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .screen {
+        width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: 16px 12px;
+    }
+
+    h1 {
+        font-size: clamp(25px, 7vw, 34px);
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    button {
+        min-height: 46px;
+        max-width: 100%;
+        touch-action: manipulation;
+    }
+
+    /* Level grid */
+    .level-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    /* Puzzle card */
+    .puzzle-card {
+        width: 100%;
+        padding: 18px 12px;
+    }
+
+    /* Answer buttons */
+    .options-container {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .option-btn {
+        width: 100%;
+        min-height: 55px;
+        font-size: 15px;
+    }
+
+    /* Theme shop */
+    .theme-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    /* Prize screen */
+    .prize-images {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Modals */
+    .modal-content {
+        width: calc(100% - 24px);
+        max-width: 400px;
+        margin: auto;
+    }
+}
+
+/* Very small mobile screens */
+@media screen and (max-width: 360px) {
+
+    .screen {
+        padding: 12px 9px;
+    }
+
+    .level-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .options-container {
+        grid-template-columns: 1fr;
+    }
+
+    .prize-images {
+        grid-template-columns: 1fr;
+    }
+
+    button {
+        font-size: 13px;
+    }
+}
+
+/* Landscape mobile */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+
+    .screen {
+        min-height: 100dvh;
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+}
+
+
+
