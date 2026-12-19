@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#6C4BDB">
+
+    <meta name="description"
+          content="Brain Quest - Challenge your brain with 100 fun puzzles!">
+
+    <title>Brain Quest - Brain Puzzle Game</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- GAME BACKGROUND -->
+    <div class="game-background">
+
+        <!-- ================= HOME SCREEN ================= -->
+
+        <section id="homeScreen" class="screen active">
+
+            <header class="top-bar">
+
+                <div class="game-logo">
+                    <span class="logo-icon">🧠</span>
+                    <span>Brain Quest</span>
+                </div>
+
+                <div class="coin-display">
+                    <span>🪙</span>
+                    <span id="coinCount">100</span>
+                    <button id="addCoinBtn" class="plus-btn">+</button>
+                </div>
+
+            </header>
+
+            <main class="home-content">
+
+                <div class="mascot-container">
+                    <div class="mascot-glow"></div>
+                    <div class="brain-mascot">🧠</div>
+                    <div class="mascot-star star-one">⭐</div>
+                    <div class="mascot-star star-two">✨</div>
+                </div>
+
+                <h1 class="main-title">
+                    BRAIN <span>QUEST!</span>
+                </h1>
+
+                <p class="home-subtitle">
+                    Train Your Brain & Become a Genius!
+                </p>
+
+                <div class="home-buttons">
+
+                    <button id="playBtn"
+                            class="main-btn play-btn">
+                        <span>▶</span> PLAY NOW
+                    </button>
+
+                    <button id="themesBtn"
+                            class="main-btn theme-btn">
+                        🎨 THEMES
+                    </button>
+
+                    <button id="rewardBtn"
+                            class="main-btn reward-btn">
+                        🎁 FREE COINS
+                    </button>
+
+                </div>
+
+                <div class="home-footer">
+
+                    <button id="settingsBtn"
+                            class="icon-btn">
+                        ⚙️ Settings
+                    </button>
+
+                    <span>100 Levels of Fun!</span>
+
+                </div>
+
+            </main>
+
+        </section>
+
+
+        <!-- ================= LEVEL SELECTION ================= -->
+
+        <section id="levelScreen" class="screen">
+
+            <header class="screen-header">
+
+                <button class="back-btn" data-back="homeScreen">
+                    ←
+                </button>
+
+                <h2>SELECT LEVEL</h2>
+
+                <div class="coin-display small">
+                    🪙 <span id="levelCoinCount">100</span>
+                </div>
+
+            </header>
+
+            <div class="level-progress">
+
+                <div class="progress-info">
+                    <span>Your Progress</span>
+                    <span id="progressText">1 / 100</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar"
+                         class="progress-fill"></div>
+                </div>
+
+            </div>
+
+            <div id="levelGrid" class="level-grid">
+
+                <!-- JavaScript will generate 100 levels here -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= GAMEPLAY SCREEN ================= -->
+
+        <section id="gameScreen" class="screen">
+
+            <header class="screen-header">
+
+                <button class="back-btn" data-back="levelScreen">
+                    ←
+                </button>
+
+                <h2 id="currentLevelTitle">LEVEL 1</h2>
+
+                <div class="coin-display small">
+                    🪙 <span id="gameCoinCount">100</span>
+                </div>
+
+            </header>
+
+            <div class="game-progress">
+
+                <span id="questionNumber">QUESTION 1</span>
+
+                <div class="game-progress-track">
+                    <div id="gameProgressBar"></div>
+                </div>
+
+            </div>
+
+            <div class="puzzle-card">
+
+                <div class="puzzle-mascot">🤔</div>
+
+                <h2 id="puzzleQuestion">
+                    Loading Puzzle...
+                </h2>
+
+                <div id="puzzleImage" class="puzzle-image">
+                    🧩
+                </div>
+
+                <div id="answerOptions" class="answer-options">
+
+                    <!-- Options generated by JavaScript -->
+
+                </div>
+
+                <div id="answerFeedback"
+                     class="answer-feedback">
+                </div>
+
+            </div>
+
+            <div class="game-actions">
+
+                <button id="hintBtn" class="action-btn">
+                    💡 HINT
+                </button>
+
+                <button id="skipBtn" class="action-btn">
+                    ⏭️ SKIP
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= LEVEL COMPLETE ================= -->
+
+        <section id="completeScreen" class="screen">
+
+            <div class="complete-content">
+
+                <div class="complete-animation">
+                    🏆
+                </div>
+
+                <h1>LEVEL COMPLETE!</h1>
+
+                <p>Amazing! Your brain is getting smarter!</p>
+
+                <div class="reward-card">
+
+                    <span>YOUR REWARD</span>
+
+                    <h2>🪙 +<span id="earnedCoins">20</span></h2>
+
+                </div>
+
+                <button id="nextLevelBtn"
+                        class="main-btn play-btn">
+                    NEXT LEVEL →
+                </button>
+
+                <button id="levelMenuBtn"
+                        class="main-btn theme-btn">
+                    LEVEL MENU
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= THEME SHOP ================= -->
+
+        <section id="themeScreen" class="screen">
+
+            <header class="screen-header">
+
+                <button class="back-btn" data-back="homeScreen">
+                    ←
+                </button>
+
+                <h2>THEME SHOP</h2>
+
+                <div class="coin-display small">
+                    🪙 <span id="themeCoinCount">100</span>
+                </div>
+
+            </header>
+
+            <p class="shop-description">
+                Unlock beautiful themes using your coins!
+            </p>
+
+            <div id="themeGrid" class="theme-grid">
+
+                <!-- Themes generated by JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS SCREEN ================= -->
+
+        <section id="settingsScreen" class="screen">
+
+            <header class="screen-header">
+
+                <button class="back-btn" data-back="homeScreen">
+                    ←
+                </button>
+
+                <h2>SETTINGS</h2>
+
+            </header>
+
+            <div class="settings-card">
+
+                <div class="setting-item">
+                    <span>🔊 Sound Effects</span>
+                    <input type="checkbox"
+                           id="soundToggle"
+                           checked>
+                </div>
+
+                <div class="setting-item">
+                    <span>🎵 Background Music</span>
+                    <input type="checkbox"
+                           id="musicToggle"
+                           checked>
+                </div>
+
+                <div class="setting-item">
+                    <span>📳 Vibration</span>
+                    <input type="checkbox"
+                           id="vibrationToggle"
+                           checked>
+                </div>
+
+            </div>
+            <div class="reset-game-area">
+               <h3>Reset Progress</h3>
+               <p>Reset all levels, coins, themes and rewards.</p>
+
+              <button class="reset-game-btn" onclick="resetEntireGame()">
+               🗑️ Reset Game
+              </button>
+             </div>
+
+
+        </section>
+
+
+        <!-- ================= REWARD AD MODAL ================= -->
+
+        <div id="rewardModal" class="modal">
+
+            <div class="modal-content">
+
+                <button id="closeRewardModal"
+                        class="modal-close">
+                    ✕
+                </button>
+
+                <div class="modal-icon">🎁</div>
+
+                <h2>FREE COINS!</h2>
+
+                <p>
+                    Watch a short optional advertisement
+                    and earn 50 coins.
+                </p>
+
+                <button id="watchAdBtn"
+                        class="main-btn reward-btn">
+                    ▶ WATCH & EARN 50 COINS
+                </button>
+
+                <p class="small-note">
+                    Advertisement is optional.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= HINT MODAL ================= -->
+
+        <div id="hintModal" class="modal">
+
+            <div class="modal-content">
+
+                <button id="closeHintModal"
+                        class="modal-close">
+                    ✕
+                </button>
+
+                <div class="modal-icon">💡</div>
+
+                <h2>NEED A HINT?</h2>
+
+                <p id="hintText">
+                    Think carefully!
+                </p>
+
+                <button id="buyHintBtn"
+                        class="main-btn theme-btn">
+                    🪙 USE 20 COINS
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= NOTIFICATION ================= -->
+
+        <div id="gameToast" class="game-toast">
+            Welcome to Brain Quest!
+        </div>
+
+    </div>
+
+
+<!-- GRAND PRIZE SCREEN -->
+<section id="prizeScreen" class="screen">
+    <div class="prize-container">
+
+        <div class="prize-trophy">🏆</div>
+
+        <h1>Congratulations!</h1>
+        <p>You have completed all 100 levels!</p>
+
+        <h2>🎁 Your Grand Prize</h2>
+
+        <div class="prize-images">
+
+            <div class="prize-card">
+                <img src="images/prize1.png" alt="Prize Image 1">
+                <h3>Exclusive Prize 1</h3>
+                <a href="images/prize1.png"
+                   download="Brain-Quest-Prize-1.png"
+                   class="download-btn">
+                    Download Image 1
+                </a>
+            </div>
+
+            <div class="prize-card">
+                <img src="images/prize2.png" alt="Prize Image 2">
+                <h3>Exclusive Prize 2</h3>
+                <a href="images/prize2.png"
+                   download="Brain-Quest-Prize-2.png"
+                   class="download-btn">
+                    Download Image 2
+                </a>
+            </div>
+
+        </div>
+
+        <button onclick="showScreen('levelScreen')">
+            Back to Levels
+        </button>
+
+    </div>
+</section>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
